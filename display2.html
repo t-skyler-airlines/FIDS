@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Refined Flight Status Popup</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&amp;family=Roboto:wght@400;700;900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2e256b",
+                        accent: "#ff5200",
+                        status: "#008b8b",
+                    },
+                    fontFamily: {
+                        display: ["Noto Sans TC", "Roboto", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Noto Sans TC', 'Roboto', sans-serif;
+        }
+        .airport-display {
+            background: linear-gradient(135deg, #2e256b 0%, #1a153d 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .status-boarding { animation: blink 1.5s infinite; }
+        .status-final-call { animation: blink 1s infinite; }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 min-h-screen flex items-center justify-center p-4">
+<div class="w-full max-w-5xl airport-display text-white rounded-[40px] shadow-2xl overflow-hidden border border-white/10">
+<div class="p-6 md:p-10">
+<div class="flex justify-between items-start mb-8">
+<div class="flex flex-col">
+<span class="text-xs font-bold opacity-60 tracking-[0.3em] uppercase mb-2">Gate / 登機口</span>
+<span class="text-7xl font-black font-display leading-none" id="gate">A3</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-xs font-bold opacity-60 tracking-[0.3em] uppercase mb-2">Current Time / 目前時間</span>
+<div class="bg-white/5 border border-white/10 px-4 py-2 rounded-2xl backdrop-blur-md">
+<span class="text-4xl font-bold font-mono tracking-tighter" id="current-time">00:00</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch mb-8">
+<div class="flex items-center gap-4 bg-accent/90 p-5 rounded-3xl shadow-lg">
+<div class="flex flex-col">
+<span class="text-3xl font-black tracking-tight leading-tight uppercase" id="airline-cn">數實航空</span>
+<span class="text-xs font-bold tracking-widest opacity-80 mt-1" id="airline-en">T-Skyler Airlines</span>
+</div>
+</div>
+<div class="flex flex-col justify-center items-center text-center bg-white/5 border border-white/10 rounded-3xl p-5">
+<span class="text-5xl font-black mb-2 tracking-tighter" id="flight-time">08:00</span>
+<div class="flex items-center gap-2 px-4 py-1">
+<span class="text-lg font-bold tracking-[0.2em]" id="flight-number">TS 101</span>
+</div>
+</div>
+<div class="bg-status p-5 rounded-3xl shadow-lg flex flex-col items-center justify-center text-center" id="status-box">
+<span class="text-3xl font-black tracking-widest mb-1" id="status-cn">準時</span>
+<span class="text-sm font-bold opacity-80 tracking-[0.2em] uppercase" id="status-en">On Time</span>
+</div>
+</div>
+<div class="border-t border-white/10 pt-8 pb-2">
+<div class="flex flex-col items-center text-center">
+<span class="text-xs font-bold opacity-60 tracking-[0.4em] uppercase mb-4">Destination / 目的地</span>
+<div class="flex flex-col md:flex-row items-center md:items-baseline gap-3 md:gap-8">
+<h1 class="text-7xl md:text-8xl font-black tracking-[0.1em] leading-none" id="dest-cn">東京成田</h1>
+<h2 class="text-4xl md:text-5xl font-light opacity-50 tracking-[0.15em] uppercase font-display" id="dest-en">TOKYO NARITA</h2>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-6 right-6 flex gap-2">
+<button class="p-3 bg-white/80 backdrop-blur shadow-lg rounded-full text-slate-800 hover:scale-110 transition-transform" onclick="document.documentElement.classList.remove('dark')">
+<span class="material-symbols-outlined">light_mode</span>
+</button>
+<button class="p-3 bg-slate-800/80 backdrop-blur shadow-lg rounded-full text-white hover:scale-110 transition-transform" onclick="document.documentElement.classList.add('dark')">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+</div>
+
+<script>
+    // 從 day2.html 複製的完整航班資料 (77個航班)
+    const flightData = [
+        { time: "08:00", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "224", destCN: "東京成田", destEN: "Tokyo Narita", gate: "A3", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "08:04", airlineCN: "梅花航空", airlineEN: "Plum Flower Airlines", code: "PF", number: "302", destCN: "洛杉磯", destEN: "Los Angeles", gate: "B5", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "08:09", airlineCN: "櫻花航空", airlineEN: "Sakura Airways", code: "SK", number: "801", destCN: "大阪關西", destEN: "Osaka Kansai", gate: "C2", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "08:13", airlineCN: "星空航空", airlineEN: "Starry Sky Airlines", code: "SS", number: "777", destCN: "新加坡", destEN: "Singapore", gate: "D9", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "08:20", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "225", destCN: "香港", destEN: "Hong Kong", gate: "A8", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "08:26", airlineCN: "安娜航空", airlineEN: "ANNA Airways", code: "AN", number: "920", destCN: "東京羽田", destEN: "Tokyo Haneda", gate: "B1", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "08:33", airlineCN: "台灣石虎", airlineEN: "Leopard Cat Taiwan", code: "LC", number: "505", destCN: "沖繩", destEN: "Okinawa", gate: "C10", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "08:40", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "226", destCN: "首爾仁川", destEN: "Seoul Incheon", gate: "D4", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "08:47", airlineCN: "米國航空", airlineEN: "Alpha airline", code: "AR", number: "88", destCN: "紐約", destEN: "New York", gate: "A5", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "08:52", airlineCN: "捷月日本", airlineEN: "Jetmoon Japan", code: "JM", number: "202", destCN: "名古屋", destEN: "Nagoya", gate: "B7", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "08:58", airlineCN: "地球航空", airlineEN: "Green Earth Airways", code: "GR", number: "111", destCN: "上海浦東", destEN: "Shanghai Pudong", gate: "C3", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "09:00", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "227", destCN: "曼谷", destEN: "Bangkok", gate: "D2", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "09:06", airlineCN: "櫻桃航空", airlineEN: "Cherry Airlines", code: "CY", number: "606", destCN: "札幌新千歲", destEN: "Sapporo Chitose", gate: "A10", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "09:14", airlineCN: "梅花航空", airlineEN: "Plum Flower Airlines", code: "PF", number: "205", destCN: "舊金山", destEN: "San Francisco", gate: "B6", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "09:20", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "228", destCN: "倫敦", destEN: "London", gate: "C8", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "09:27", airlineCN: "南朝航空", airlineEN: "Korea Southern Airlines", code: "KS", number: "404", destCN: "首爾金浦", destEN: "Seoul Gimpo", gate: "D1", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "09:33", airlineCN: "酋長航空", airlineEN: "Emichief Airlines", code: "EM", number: "505", destCN: "杜拜", destEN: "Dubai", gate: "A4", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "09:40", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "229", destCN: "福岡", destEN: "Fukuoka", gate: "B9", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "09:44", airlineCN: "櫻花航空", airlineEN: "Sakura Airways", code: "SK", number: "805", destCN: "東京成田", destEN: "Tokyo Narita", gate: "C5", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "09:51", airlineCN: "韓威航空", airlineEN: "K'way Airlines", code: "KW", number: "333", destCN: "釜山", destEN: "Busan", gate: "D3", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "09:57", airlineCN: "地球航空", airlineEN: "Green Earth Airways", code: "GR", number: "115", destCN: "胡志明", destEN: "Ho Chi Minh City", gate: "A1", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "10:00", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "230", destCN: "澳門", destEN: "Macau", gate: "B2", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "10:04", airlineCN: "安娜航空", airlineEN: "ANNA Airways", code: "AN", number: "925", destCN: "東京成田", destEN: "Tokyo Narita", gate: "C7", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "10:12", airlineCN: "星空航空", airlineEN: "Starry Sky Airlines", code: "SS", number: "789", destCN: "西雅圖", destEN: "Seattle", gate: "D10", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "10:20", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "231", destCN: "胡志明", destEN: "Ho Chi Minh City", gate: "A9", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "10:26", airlineCN: "台灣石虎", airlineEN: "Leopard Cat Taiwan", code: "LC", number: "510", destCN: "大阪關西", destEN: "Osaka Kansai", gate: "B4", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "10:33", airlineCN: "中國東岸", airlineEN: "China East Coast", code: "CE", number: "222", destCN: "上海虹橋", destEN: "Shanghai Hongqiao", gate: "C1", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "10:40", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "232", destCN: "洛杉磯", destEN: "Los Angeles", gate: "D8", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "10:46", airlineCN: "捷二航空", airlineEN: "Just2holiday", code: "JT", number: "99", destCN: "巴黎", destEN: "Paris", gate: "A2", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "10:53", airlineCN: "捷月日本", airlineEN: "Jetmoon Japan", code: "JM", number: "205", destCN: "沖繩", destEN: "Okinawa", gate: "B3", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "10:58", airlineCN: "聯邦航空", airlineEN: "Anited Airlines", code: "AU", number: "888", destCN: "芝加哥", destEN: "Chicago", gate: "C6", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "11:00", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "233", destCN: "馬尼拉", destEN: "Manila", gate: "D7", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "11:07", airlineCN: "民安航空", airlineEN: "Peace Pacific", code: "PX", number: "321", destCN: "香港", destEN: "Hong Kong", gate: "A6", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "11:14", airlineCN: "梅花航空", airlineEN: "Plum Flower Airlines", code: "PF", number: "555", destCN: "北京", destEN: "Beijing", gate: "B10", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "11:20", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "234", destCN: "新加坡", destEN: "Singapore", gate: "C9", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "11:23", airlineCN: "櫻花航空", airlineEN: "Sakura Airways", code: "SK", number: "810", destCN: "東京羽田", destEN: "Tokyo Haneda", gate: "D5", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "11:31", airlineCN: "地球航空", airlineEN: "Green Earth Airways", code: "GR", number: "123", destCN: "墨爾本", destEN: "Melbourne", gate: "A7", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "11:40", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "235", destCN: "溫哥華", destEN: "Vancouver", gate: "B8", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "11:44", airlineCN: "櫻桃航空", airlineEN: "Cherry Airlines", code: "CY", number: "610", destCN: "仙台", destEN: "Sendai", gate: "C4", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "11:51", airlineCN: "港澳航空", airlineEN: "HM Airways", code: "HM", number: "707", destCN: "澳門", destEN: "Macau", gate: "D6", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "11:57", airlineCN: "安娜航空", airlineEN: "ANNA Airways", code: "AN", number: "930", destCN: "福岡", destEN: "Fukuoka", gate: "B2", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "12:00", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "236", destCN: "吉隆坡", destEN: "Kuala Lumpur", gate: "A3", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "12:06", airlineCN: "達米航空", airlineEN: "Dollar Airlines", code: "AD", number: "101", destCN: "達拉斯", destEN: "Dallas", gate: "D9", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "12:13", airlineCN: "星空航空", airlineEN: "Starry Sky Airlines", code: "SS", number: "800", destCN: "東京成田", destEN: "Tokyo Narita", gate: "C1", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "12:18", airlineCN: "台灣石虎", airlineEN: "Leopard Cat Taiwan", code: "LC", number: "520", destCN: "札幌新千歲", destEN: "Sapporo Chitose", gate: "B5", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "12:24", airlineCN: "南朝航空", airlineEN: "Korea Southern Airlines", code: "KS", number: "408", destCN: "首爾仁川", destEN: "Seoul Incheon", gate: "A10", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "12:31", airlineCN: "星波航空", airlineEN: "Singpore Airlines", code: "XQ", number: "654", destCN: "新加坡", destEN: "Singapore", gate: "D4", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "12:37", airlineCN: "櫻花航空", airlineEN: "Sakura Airways", code: "SK", number: "815", destCN: "大阪關西", destEN: "Osaka Kansai", gate: "C7", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "12:40", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "237", destCN: "雅加達", destEN: "Jakarta", gate: "B8", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "12:46", airlineCN: "梅花航空", airlineEN: "Plum Flower Airlines", code: "PF", number: "101", destCN: "關島", destEN: "Guam", gate: "A1", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "12:53", airlineCN: "卡卡航空", airlineEN: "Qaqar Airways", code: "QQ", number: "999", destCN: "杜哈", destEN: "Doha", gate: "D3", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "12:59", airlineCN: "捷月日本", airlineEN: "Jetmoon Japan", code: "JM", number: "210", destCN: "東京成田", destEN: "Tokyo Narita", gate: "C10", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "13:00", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "238", destCN: "布里斯本", destEN: "Brisbane", gate: "B6", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "13:08", airlineCN: "米國航空", airlineEN: "Alpha airline", code: "AR", number: "90", destCN: "洛杉磯", destEN: "Los Angeles", gate: "A5", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "13:14", airlineCN: "櫻桃航空", airlineEN: "Cherry Airlines", code: "CY", number: "615", destCN: "函館", destEN: "Hakodate", gate: "D2", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "13:20", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "239", destCN: "河內", destEN: "Hanoi", gate: "C8", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "13:26", airlineCN: "地球航空", airlineEN: "Green Earth Airways", code: "GR", number: "202", destCN: "阿姆斯特丹", destEN: "Amsterdam", gate: "B9", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "13:33", airlineCN: "安娜航空", airlineEN: "ANNA Airways", code: "AN", number: "940", destCN: "東京羽田", destEN: "Tokyo Haneda", gate: "A4", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "14:13", airlineCN: "櫻花航空", airlineEN: "Sakura Airways", code: "SK", number: "820", destCN: "名古屋", destEN: "Nagoya", gate: "B4", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "14:20", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "240", destCN: "檳城", destEN: "Penang", gate: "A2", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "14:24", airlineCN: "梅花航空", airlineEN: "Plum Flower Airlines", code: "PF", number: "600", destCN: "雪梨", destEN: "Sydney", gate: "D5", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "14:31", airlineCN: "民安航空", airlineEN: "Peace Pacific", code: "PX", number: "330", destCN: "香港", destEN: "Hong Kong", gate: "C9", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "14:37", airlineCN: "歐盟航空", airlineEN: "European Airways", code: "EA", number: "747", destCN: "法蘭克福", destEN: "Frankfurt", gate: "B7", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "14:40", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "241", destCN: "札幌新千歲", destEN: "Sapporo Chitose", gate: "A8", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "14:48", airlineCN: "捷月日本", airlineEN: "Jetmoon Japan", code: "JM", number: "220", destCN: "大阪關西", destEN: "Osaka Kansai", gate: "D1", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "14:53", airlineCN: "酋長航空", airlineEN: "Emichief Airlines", code: "EM", number: "510", destCN: "杜拜", destEN: "Dubai", gate: "C2", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "14:59", airlineCN: "地球航空", airlineEN: "Green Earth Airways", code: "GR", number: "300", destCN: "多倫多", destEN: "Toronto", gate: "B10", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "15:00", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "242", destCN: "紐約", destEN: "New York", gate: "A6", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "15:05", airlineCN: "安娜航空", airlineEN: "ANNA Airways", code: "AN", number: "950", destCN: "東京成田", destEN: "Tokyo Narita", gate: "D8", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "15:12", airlineCN: "台灣石虎", airlineEN: "Leopard Cat Taiwan", code: "LC", number: "540", destCN: "仙台", destEN: "Sendai", gate: "C5", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "15:20", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "243", destCN: "巴黎", destEN: "Paris", gate: "B3", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "15:27", airlineCN: "星波航空", airlineEN: "Singpore Airlines", code: "XQ", number: "660", destCN: "新加坡", destEN: "Singapore", gate: "A7", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "15:34", airlineCN: "櫻桃航空", airlineEN: "Cherry Airlines", code: "CY", number: "620", destCN: "沖繩", destEN: "Okinawa", gate: "D6", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "15:40", airlineCN: "數實航空", airlineEN: "T-Skyler Airlines", code: "TS", number: "244", destCN: "維也納", destEN: "Vienna", gate: "C4", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "15:46", airlineCN: "港澳航空", airlineEN: "HM Airways", code: "HM", number: "710", destCN: "澳門", destEN: "Macau", gate: "A2", remarkCN: "準時", remarkEN: "On Time" },
+        { time: "15:52", airlineCN: "南朝航空", airlineEN: "Korea Southern Airlines", code: "KS", number: "412", destCN: "首爾仁川", destEN: "Seoul Incheon", gate: "B5", remarkCN: "改時", remarkEN: "Delayed" },
+        { time: "15:58", airlineCN: "星空航空", airlineEN: "Starry Sky Airlines", code: "SS", number: "850", destCN: "宿霧", destEN: "Cebu", gate: "D3", remarkCN: "準時", remarkEN: "On Time" }
+    ];
+
+    function parseTimeToToday(timeStr) {
+        const now = new Date();
+        const [hours, minutes] = timeStr.split(':');
+        const flightTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(hours), parseInt(minutes), 0);
+        return flightTime;
+    }
+
+    function getFlightStatus(flightTime) {
+        const now = new Date();
+        const timeDiff = flightTime.getTime() - now.getTime();
+        const tenMinutes = 10 * 60 * 1000;
+
+        if (timeDiff <= 0) {
+            return { cn: "最後呼叫", en: "LAST CALL", class: "status-final-call" };
+        } else if (timeDiff <= tenMinutes) {
+            return { cn: "登機中", en: "BOARDING", class: "status-boarding" };
+        } else {
+            return null;
+        }
+    }
+
+    function getNextFlight() {
+        const now = new Date();
+
+        // 找出尚未起飛超過1分鐘的航班
+        for (let flight of flightData) {
+            const flightTime = parseTimeToToday(flight.time);
+            if (now.getTime() <= flightTime.getTime() + 60000) {
+                return flight;
+            }
+        }
+
+        // 如果沒有找到，返回第一個航班
+        return flightData[0];
+    }
+
+    function updateDisplay() {
+        const flight = getNextFlight();
+        const flightTime = parseTimeToToday(flight.time);
+        const dynamicStatus = getFlightStatus(flightTime);
+
+        // 更新登機門
+        document.getElementById('gate').textContent = flight.gate;
+
+        // 更新航空公司
+        document.getElementById('airline-cn').textContent = flight.airlineCN;
+        document.getElementById('airline-en').textContent = flight.airlineEN;
+
+        // 更新航班時間和號碼
+        document.getElementById('flight-time').textContent = flight.time;
+        document.getElementById('flight-number').textContent = `${flight.code} ${flight.number}`;
+
+        // 更新狀態
+        const statusBox = document.getElementById('status-box');
+        const statusCN = document.getElementById('status-cn');
+        const statusEN = document.getElementById('status-en');
+
+        if (dynamicStatus) {
+            statusCN.textContent = dynamicStatus.cn;
+            statusEN.textContent = dynamicStatus.en;
+
+            // 移除舊的狀態類
+            statusBox.classList.remove('status-boarding', 'status-final-call');
+            statusCN.classList.remove('status-boarding', 'status-final-call');
+            statusEN.classList.remove('status-boarding', 'status-final-call');
+
+            // 設置背景顏色 - 與 day1 文字顏色一致
+            if (dynamicStatus.cn === "登機中") {
+                statusBox.style.backgroundColor = '#4ade80'; // 綠色
+                statusBox.classList.add(dynamicStatus.class);
+                statusCN.classList.add(dynamicStatus.class);
+                statusEN.classList.add(dynamicStatus.class);
+            } else if (dynamicStatus.cn === "最後呼叫") {
+                statusBox.style.backgroundColor = '#fbbf24'; // 黃色
+                statusBox.classList.add(dynamicStatus.class);
+                statusCN.classList.add(dynamicStatus.class);
+                statusEN.classList.add(dynamicStatus.class);
+            }
+        } else {
+            statusCN.textContent = flight.remarkCN;
+            statusEN.textContent = flight.remarkEN;
+
+            // 移除閃爍類
+            statusBox.classList.remove('status-boarding', 'status-final-call');
+            statusCN.classList.remove('status-boarding', 'status-final-call');
+            statusEN.classList.remove('status-boarding', 'status-final-call');
+
+            // 根據原始備註設置背景顏色
+            if (flight.remarkCN === "改時" || flight.remarkCN === "延誤") {
+                statusBox.style.backgroundColor = '#f87171'; // 紅色
+            } else {
+                statusBox.style.backgroundColor = '#008b8b'; // 原本的青色
+            }
+        }
+
+        // 更新目的地
+        document.getElementById('dest-cn').textContent = flight.destCN;
+        document.getElementById('dest-en').textContent = flight.destEN.toUpperCase();
+    }
+
+    function updateClock() {
+        const now = new Date();
+        const timeStr = now.toTimeString().slice(0, 5);
+        document.getElementById('current-time').textContent = timeStr;
+    }
+
+    // 初始化
+    updateDisplay();
+    updateClock();
+
+    // 每秒更新時間
+    setInterval(updateClock, 1000);
+
+    // 每10秒更新顯示
+    setInterval(updateDisplay, 10000);
+</script>
+
+</body></html>

@@ -1,0 +1,78 @@
+時間,航空公司中文,航空公司英文,班次呼號,班次號碼,目的地中文,目的地英文,登機門編號,備註中文,備註英文,音檔編號
+8:00,數實航空,T-Skyler Airlines,TS,224,東京成田,Tokyo Narita,A3,準時,On Time,1
+8:04,梅花航空,Plum Flower Airlines,PF,302,洛杉磯,Los Angeles,B5,準時,On Time,2
+8:09,櫻花航空,Sakura Airways,SK,801,大阪關西,Osaka Kansai,C2,改時,Delayed,3
+8:13,星空航空,Starry Sky Airlines,SS,777,新加坡,Singapore,D9,準時,On Time,4
+8:20,數實航空,T-Skyler Airlines,TS,225,香港,Hong Kong,A8,準時,On Time,5
+8:26,安娜航空,ANNA Airways,AN,920,東京羽田,Tokyo Haneda,B1,準時,On Time,6
+8:33,台灣石虎,Leopard Cat Taiwan,LC,505,沖繩,Okinawa,C10,準時,On Time,7
+8:40,數實航空,T-Skyler Airlines,TS,226,首爾仁川,Seoul Incheon,D4,準時,On Time,8
+8:47,米國航空,Alpha airline,AR,88,紐約,New York,A5,準時,On Time,9
+8:52,捷月日本,Jetmoon Japan,JM,202,名古屋,Nagoya,B7,準時,On Time,10
+8:58,地球航空,Green Earth Airways,GR,111,上海浦東,Shanghai Pudong,C3,準時,On Time,11
+9:00,數實航空,T-Skyler Airlines,TS,227,曼谷,Bangkok,D2,準時,On Time,12
+9:06,櫻桃航空,Cherry Airlines,CY,606,札幌新千歲,Sapporo Chitose,A10,準時,On Time,13
+9:14,梅花航空,Plum Flower Airlines,PF,205,舊金山,San Francisco,B6,改時,Delayed,14
+9:20,數實航空,T-Skyler Airlines,TS,228,倫敦,London,C8,準時,On Time,15
+9:27,南朝航空,Korea Southern Airlines,KS,404,首爾金浦,Seoul Gimpo,D1,準時,On Time,16
+9:33,酋長航空,Emichief Airlines,EM,505,杜拜,Dubai,A4,準時,On Time,17
+9:40,數實航空,T-Skyler Airlines,TS,229,福岡,Fukuoka,B9,準時,On Time,18
+9:44,櫻花航空,Sakura Airways,SK,805,東京成田,Tokyo Narita,C5,準時,On Time,19
+9:51,韓威航空,K'way Airlines,KW,333,釜山,Busan,D3,準時,On Time,20
+9:57,地球航空,Green Earth Airways,GR,115,胡志明,Ho Chi Minh City,A1,準時,On Time,21
+10:00,數實航空,T-Skyler Airlines,TS,230,澳門,Macau,B2,準時,On Time,22
+10:04,安娜航空,ANNA Airways,AN,925,東京成田,Tokyo Narita,C7,準時,On Time,23
+10:12,星空航空,Starry Sky Airlines,SS,789,西雅圖,Seattle,D10,準時,On Time,24
+10:20,數實航空,T-Skyler Airlines,TS,231,胡志明,Ho Chi Minh City,A9,準時,On Time,25
+10:26,台灣石虎,Leopard Cat Taiwan,LC,510,大阪關西,Osaka Kansai,B4,準時,On Time,26
+10:33,中國東岸,China East Coast,CE,222,上海虹橋,Shanghai Hongqiao,C1,準時,On Time,27
+10:40,數實航空,T-Skyler Airlines,TS,232,洛杉磯,Los Angeles,D8,準時,On Time,28
+10:46,捷二航空,Just2holiday,JT,99,巴黎,Paris,A2,改時,Delayed,29
+10:53,捷月日本,Jetmoon Japan,JM,205,沖繩,Okinawa,B3,準時,On Time,30
+10:58,聯邦航空,Anited Airlines,AU,888,芝加哥,Chicago,C6,準時,On Time,31
+11:00,數實航空,T-Skyler Airlines,TS,233,馬尼拉,Manila,D7,準時,On Time,32
+11:07,民安航空,Peace Pacific,PX,321,香港,Hong Kong,A6,準時,On Time,33
+11:14,梅花航空,Plum Flower Airlines,PF,555,北京,Beijing,B10,改時,Delayed,34
+11:20,數實航空,T-Skyler Airlines,TS,234,新加坡,Singapore,C9,準時,On Time,35
+11:23,櫻花航空,Sakura Airways,SK,810,東京羽田,Tokyo Haneda,D5,準時,On Time,36
+11:31,地球航空,Green Earth Airways,GR,123,墨爾本,Melbourne,A7,準時,On Time,37
+11:40,數實航空,T-Skyler Airlines,TS,235,溫哥華,Vancouver,B8,準時,On Time,38
+11:44,櫻桃航空,Cherry Airlines,CY,610,仙台,Sendai,C4,準時,On Time,39
+11:51,港澳航空,HM Airways,HM,707,澳門,Macau,D6,改時,Delayed,40
+11:57,安娜航空,ANNA Airways,AN,930,福岡,Fukuoka,B2,改時,Delayed,41
+12:00,數實航空,T-Skyler Airlines,TS,236,吉隆坡,Kuala Lumpur,A3,準時,On Time,42
+12:06,達米航空,Dollar Airlines,AD,101,達拉斯,Dallas,D9,準時,On Time,43
+12:13,星空航空,Starry Sky Airlines,SS,800,東京成田,Tokyo Narita,C1,準時,On Time,44
+12:18,台灣石虎,Leopard Cat Taiwan,LC,520,札幌新千歲,Sapporo Chitose,B5,準時,On Time,45
+12:24,南朝航空,Korea Southern Airlines,KS,408,首爾仁川,Seoul Incheon,A10,準時,On Time,46
+12:31,星波航空,Singpore Airlines,XQ,654,新加坡,Singapore,D4,準時,On Time,47
+12:37,櫻花航空,Sakura Airways,SK,815,大阪關西,Osaka Kansai,C7,準時,On Time,48
+12:40,數實航空,T-Skyler Airlines,TS,237,雅加達,Jakarta,B8,準時,On Time,49
+12:46,梅花航空,Plum Flower Airlines,PF,101,關島,Guam,A1,準時,On Time,50
+12:53,卡卡航空,Qaqar Airways,QQ,999,杜哈,Doha,D3,準時,On Time,51
+12:59,捷月日本,Jetmoon Japan,JM,210,東京成田,Tokyo Narita,C10,準時,On Time,52
+13:00,數實航空,T-Skyler Airlines,TS,238,布里斯本,Brisbane,B6,準時,On Time,53
+13:08,米國航空,Alpha airline,AR,90,洛杉磯,Los Angeles,A5,準時,On Time,54
+13:14,櫻桃航空,Cherry Airlines,CY,615,函館,Hakodate,D2,改時,Delayed,55
+13:20,數實航空,T-Skyler Airlines,TS,239,河內,Hanoi,C8,準時,On Time,56
+13:26,地球航空,Green Earth Airways,GR,202,阿姆斯特丹,Amsterdam,B9,準時,On Time,57
+13:33,安娜航空,ANNA Airways,AN,940,東京羽田,Tokyo Haneda,A4,改時,Delayed,58
+14:13,櫻花航空,Sakura Airways,SK,820,名古屋,Nagoya,B4,準時,On Time,65
+14:20,數實航空,T-Skyler Airlines,TS,240,檳城,Penang,A2,準時,On Time,66
+14:24,梅花航空,Plum Flower Airlines,PF,600,雪梨,Sydney,D5,改時,Delayed,67
+14:31,民安航空,Peace Pacific,PX,330,香港,Hong Kong,C9,準時,On Time,68
+14:37,歐盟航空,European Airways,EA,747,法蘭克福,Frankfurt,B7,改時,Delayed,69
+14:40,數實航空,T-Skyler Airlines,TS,241,札幌新千歲,Sapporo Chitose,A8,準時,On Time,70
+14:48,捷月日本,Jetmoon Japan,JM,220,大阪關西,Osaka Kansai,D1,改時,Delayed,71
+14:53,酋長航空,Emichief Airlines,EM,510,杜拜,Dubai,C2,改時,Delayed,72
+14:59,地球航空,Green Earth Airways,GR,300,多倫多,Toronto,B10,準時,On Time,73
+15:00,數實航空,T-Skyler Airlines,TS,242,紐約,New York,A6,準時,On Time,74
+15:05,安娜航空,ANNA Airways,AN,950,東京成田,Tokyo Narita,D8,準時,On Time,75
+15:12,台灣石虎,Leopard Cat Taiwan,LC,540,仙台,Sendai,C5,改時,Delayed,76
+15:20,數實航空,T-Skyler Airlines,TS,243,巴黎,Paris,B3,準時,On Time,77
+15:27,星波航空,Singpore Airlines,XQ,660,新加坡,Singapore,A7,準時,On Time,78
+15:34,櫻桃航空,Cherry Airlines,CY,620,沖繩,Okinawa,D6,準時,On Time,79
+15:40,數實航空,T-Skyler Airlines,TS,244,維也納,Vienna,C4,準時,On Time,80
+15:46,港澳航空,HM Airways,HM,710,澳門,Macau,A2,準時,On Time,81
+15:52,南朝航空,Korea Southern Airlines,KS,412,首爾仁川,Seoul Incheon,B5,改時,Delayed,82
+15:58,星空航空,Starry Sky Airlines,SS,850,宿霧,Cebu,D3,準時,On Time,83
