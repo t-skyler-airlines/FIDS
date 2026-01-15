@@ -187,19 +187,19 @@
         let currentAudio = null; // 當前播放的音頻
         let audioEnabled = false; // 是否已啟用音頻
 
-        function playBroadcast(flightNumber) {
-            console.log(`嘗試播放航班 ${flightNumber} 的廣播，音頻已啟用: ${audioEnabled}`);
+        function playBroadcast(audioNum) {
+            console.log(`嘗試播放音檔編號 ${audioNum} 的廣播，音頻已啟用: ${audioEnabled}`);
 
             if (!audioEnabled) {
                 console.log('音頻未啟用，無法播放');
                 return;
             }
-            if (flightNumber > 83) {
-                console.log('航班編號超過83，沒有錄音');
+            if (audioNum > 83) {
+                console.log('音檔編號超過83，沒有錄音');
                 return;
             }
-            if (broadcastedFlights.has(flightNumber)) {
-                console.log('此航班已播放過廣播');
+            if (broadcastedFlights.has(audioNum)) {
+                console.log('此音檔已播放過廣播');
                 return;
             }
 
@@ -229,14 +229,14 @@
 
             // 鈴聲播放完畢後播放廣播
             ringAudio.onended = () => {
-                console.log(`鈴聲播放完畢，開始播放航班 ${flightNumber} 的廣播`);
-                const audioPath = `rec/${flightNumber}.mp3`;
+                console.log(`鈴聲播放完畢，開始播放音檔 ${audioNum} 的廣播`);
+                const audioPath = `rec/${audioNum}.mp3`;
                 const broadcastAudio = new Audio(audioPath);
                 currentAudio = broadcastAudio;
 
                 broadcastAudio.play()
                     .then(() => {
-                        console.log(`成功播放航班 ${flightNumber} 的廣播`);
+                        console.log(`成功播放音檔 ${audioNum} 的廣播`);
                     })
                     .catch(err => {
                         console.error('播放廣播失敗:', err);
@@ -244,7 +244,7 @@
                     });
             };
 
-            broadcastedFlights.add(flightNumber);
+            broadcastedFlights.add(audioNum);
         }
 
         function parseTimeToToday(timeStr) {
@@ -279,7 +279,7 @@
             }
         }
 
-        function createFlightRow(flight, index, flightNumber) {
+        function createFlightRow(flight, index) {
             const flightTime = parseTimeToToday(flight.time);
             const dynamicStatus = getFlightStatus(flightTime);
 
@@ -297,7 +297,7 @@
             const row = document.createElement('div');
             row.className = `grid grid-cols-6 lg:grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-slate-50 dark:hover:bg-white/5 transition-colors duration-150 ${index % 2 === 0 ? 'bg-transparent' : 'bg-slate-50/50 dark:bg-white/[0.02]'}`;
             row.setAttribute('data-flight-time', flightTime.getTime());
-            row.setAttribute('data-flight-number', flightNumber);
+            row.setAttribute('data-audio-num', flight.audioNum);
             row.setAttribute('data-original-remark-cn', flight.remarkCN);
             row.setAttribute('data-original-remark-en', flight.remarkEN);
             row.setAttribute('data-broadcast-played', 'false');
@@ -329,8 +329,7 @@
 
             // 顯示所有航班
             flightData.forEach((flight, index) => {
-                const flightNumber = index + 1; // 航班編號從1開始
-                const row = createFlightRow(flight, index, flightNumber);
+                const row = createFlightRow(flight, index);
                 board.appendChild(row);
             });
 
@@ -356,7 +355,7 @@
                     const remarkStatusDiv = row.querySelector('.remark-status');
                     const remarkCN = row.querySelector('.remark-cn');
                     const remarkEN = row.querySelector('.remark-en');
-                    const flightNumber = parseInt(row.getAttribute('data-flight-number'));
+                    const audioNum = parseInt(row.getAttribute('data-audio-num'));
                     const broadcastPlayed = row.getAttribute('data-broadcast-played') === 'true';
 
                     if (dynamicStatus) {
@@ -369,12 +368,12 @@
                         remarkStatusDiv.className += ' ' + dynamicStatus.class;
 
                         // 如果狀態變為"最後呼叫"且還沒播放過廣播，則播放廣播
-                        if (dynamicStatus.cn === "最後呼叫" && !broadcastPlayed && flightNumber <= 83) {
-                            console.log(`航班 ${flightNumber} 達到最後呼叫狀態，準備播放廣播`);
-                            playBroadcast(flightNumber);
+                        if (dynamicStatus.cn === "最後呼叫" && !broadcastPlayed && audioNum <= 83) {
+                            console.log(`音檔編號 ${audioNum} 達到最後呼叫狀態，準備播放廣播`);
+                            playBroadcast(audioNum);
                             row.setAttribute('data-broadcast-played', 'true');
                         } else if (dynamicStatus.cn === "最後呼叫") {
-                            console.log(`航班 ${flightNumber} 是最後呼叫狀態，但已播放: ${broadcastPlayed}, 編號: ${flightNumber}`);
+                            console.log(`音檔編號 ${audioNum} 是最後呼叫狀態，但已播放: ${broadcastPlayed}`);
                         }
                     } else {
                         // 使用原始備註
